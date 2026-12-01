@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>生徒の声 送るURLと定型文</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2333;--sub:#5b6880;--line:#d9e0ec;--navy:#1f3a7a;--soft:#f2f5fb;--ok:#1d7a46}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 18px}
+h2{font-size:16px;color:var(--navy);margin:26px 0 4px}
+.note{color:var(--sub);font-size:13.5px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:6px 20px;align-items:start}
+.who{font-weight:700;font-size:15px;padding-top:6px}
+.who small{display:block;font-weight:400;color:var(--sub);font-size:12.5px;line-height:1.5;margin-top:2px}
+.box{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 44px 7px 12px}
+.box.url{font-family:Consolas,ui-monospace,monospace;font-size:14px;word-break:break-all}
+.box.msg{white-space:pre-wrap;font-size:14px;line-height:1.75;margin-top:8px}
+.cp{position:absolute;top:4px;right:4px;width:32px;height:32px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+.cp:hover{background:#e3e9f5;border-color:var(--line)}
+.cp:focus-visible{outline:3px solid #9db3dc;outline-offset:1px}
+.cp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cp.done{color:var(--ok)}
+.lab{font-size:12px;color:var(--sub);margin:8px 0 2px}
+.lab:first-child{margin-top:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2333;color:#fff;font-size:14px;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .15s;pointer-events:none}
+.toast.show{opacity:1}
+.foot{color:var(--sub);font-size:13px;margin-top:22px}
+@media(max-width:720px){.card{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="wrap">
+<h1>生徒の声　送るURLと定型文</h1>
+<p class="lead">右上の□を押すとコピーされます。定型文にはURLが入っているので、定型文だけをコピーして送れます。</p>
+
+<h2>1人ずつ送るとき</h2>
+<p class="note">開くとすぐ1問目が出ます。教室は1問目で選んでもらいます。</p>
+<div id="one"></div>
+
+<h2>共通のURL</h2>
+<p class="note">グループへの投稿など、相手を決めずに送るときに使います。</p>
+<div id="all"></div>
+
+<p class="foot">教室に貼るQRの紙は、教室の印の付いたURL（?s=keikyu・?s=kita）を使っています。LINEでは教室の印のないURLを送ります。URLや定型文を変えたいときは、ジョブスに伝えてください。</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const B='https://kf-juku.github.io/koe/';
+const NOTE='※お名前などの個人情報は公開しません。回答の内容は、お名前を出さずに塾の資料やホームページで紹介することがあります。';
+const one=[
+ {who:'卒業生',sub:'高校に通っている人（現役生の口コミ）',u:B+'?k=gen',m:
+`クロフネ卒業生のみなさんへ
+
+こんにちは、進学塾クロフネです。
+いま通っている高校の様子を、これから高校を選ぶ中学生のために教えてもらえませんか。
+アンケートは5〜10分ほどで、スマートフォンから回答できます。
+回答の最後に出るGoogleの口コミ投稿にも、ご協力いただけるとうれしいです。
+
+▼回答はこちら
+{URL}
+
+${NOTE}`},
+ {who:'受験を終えた人',sub:'合格体験記',u:B+'?k=gokaku',m:
+`受験おつかれさまでした。進学塾クロフネです。
+これから受験をむかえる後輩のために、あなたの受験をふり返ってもらえませんか。
+うまくいったことだけでなく、「こうすればよかった」と思うことも、後輩にはいちばんの参考になります。
+アンケートは5〜10分ほどで、スマートフォンから回答できます。
+回答の最後に出るGoogleの口コミ投稿にも、ご協力いただけるとうれしいです。
+
+▼回答はこちら
+{URL}
+
+${NOTE}`},
+ {who:'クロフネの保護者',sub:'クロフネ 保護者の声',u:B+'?k=hogo',m:
+`保護者の皆さま
+
+いつも進学塾クロフネにお通いいただき、ありがとうございます。
+今後の教室づくりと、これから塾を選ぶ方への参考のため、アンケートにご協力をお願いいたします。
+所要時間は5〜10分ほどで、スマートフォンから回答できます。
+回答の最後に出るGoogleの口コミ投稿にも、ご協力いただけますと幸いです。
+
+▼回答はこちら
+{URL}
+
+${NOTE}`},
+ {who:'コードアドベンチャーの保護者',sub:'コードアドベンチャー 保護者の声',u:B+'?k=ca-hogo',m:
+`保護者の皆さま
+
+いつもコードアドベンチャーにお通いいただき、ありがとうございます。
+今後の教室づくりと、これから習い事を選ぶ方への参考のため、アンケートにご協力をお願いいたします。
+所要時間は5〜10分ほどで、スマートフォンから回答できます。
+回答の最後に出るGoogleの口コミ投稿にも、ご協力いただけますと幸いです。
+
+▼回答はこちら
+{URL}
+
+${NOTE}`}];
+const all=[
+ {who:'クロフネ（共通）',sub:'開いた人が「高校に通っている人／受験を終えた人／保護者の方」から選ぶ',u:B,m:
+`進学塾クロフネです。
+卒業生・受験を終えたみなさん、保護者の皆さまに、アンケートのご協力をお願いいたします。
+いただいた声は、これから教室や高校を選ぶ方の参考にさせていただきます。
+所要時間は5〜10分ほどで、スマートフォンから回答できます。
+回答の最後に出るGoogleの口コミ投稿にも、ご協力いただけますと幸いです。
+
+▼回答はこちら
+{URL}
+
+${NOTE}`},
+ {who:'コードアドベンチャー（共通）',sub:'入口が保護者の1つだけなので、上の「コードアドベンチャーの保護者」と同じURL・同じ定型文です',u:B+'?k=ca-hogo',m:null}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+const TX=[];
+const btn=(t,what)=>{TX.push(t);return `<button class="cp" data-i="${TX.length-1}" data-w="${what}" title="${what}をコピー" aria-label="${what}をコピー">${ICON}</button>`};
+const card=c=>{const msg=c.m?c.m.replace('{URL}',c.u):null;
+ return `<div class="card"><div class="who">${esc(c.who)}<small>${esc(c.sub)}</small></div><div>`+
+ `<div class="lab">URL</div><div class="box url">${esc(c.u)}${btn(c.u,'URL')}</div>`+
+ (msg?`<div class="lab">定型文（URL入り）</div><div class="box msg">${esc(msg)}${btn(msg,'定型文')}</div>`:'')+
+ `</div></div>`};
+document.getElementById('one').innerHTML=one.map(card).join('');
+document.getElementById('all').innerHTML=all.map(card).join('');
+const toast=document.getElementById('toast');let tm;
+function show(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('show'),1500)}
+function fallback(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.cp');if(!b)return;
+ const t=TX[+b.dataset.i];let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(err){ok=fallback(t)}
+ show(ok?b.dataset.w+'をコピーしました':'コピーできませんでした。文字を選んでコピーしてください');
+ if(ok){b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1500)}
+});
+}
+</script>
+</body></html>
