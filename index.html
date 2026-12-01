@@ -27,7 +27,7 @@ textarea{min-height:84px;resize:vertical}.miss{border-color:var(--ng)!important}
 .btn:active{transform:translateY(2px) scale(.99)}.btn:disabled{opacity:.5}.btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}.btn.gold{background:linear-gradient(135deg,var(--gold),#a9842f)}
 .nav{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 18px;background:var(--glass);backdrop-filter:blur(14px);border-top:1px solid var(--line)}.nav .in{max-width:398px;margin:0 auto}.nav .btn{margin:0}
 .ent{display:flex;gap:14px;align-items:center;cursor:pointer}.ent .ic{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}.ent .ic svg{width:26px;height:26px}
-.ent b{font-size:16px}.ent small{display:block;color:var(--sub);font-size:12.5px;line-height:1.5}
+.ent .et{flex:1;min-width:0}.ent .go{flex:none;color:var(--accent)}.ent .go svg{width:22px;height:22px}.ent b{font-size:16px}.ent small{display:block;color:var(--sub);font-size:12.5px;line-height:1.5}
 .safe{display:flex;gap:10px;background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:12px}.safe svg{flex:none;color:var(--accent)}
 .draft{background:var(--bg);border-radius:14px;padding:14px;font-size:14px;white-space:pre-wrap}
 .err{color:var(--ng);font-size:13px;margin-top:8px}.clue{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--sub);margin:4px 0 10px}.clue b{display:block;font-size:11px;letter-spacing:.08em;margin-bottom:2px}.clue div{color:var(--ink)}.ngm{color:var(--ng);background:color-mix(in srgb,var(--ng) 10%,transparent);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:8px;line-height:1.6}.ngm b{font-weight:700}.note{font-size:12px;color:var(--sub);margin-top:8px}
@@ -53,9 +53,11 @@ var ROOMS=D['教室']||{},ROOM=ROOMS[QS.get('s')]?QS.get('s'):null;
 function roomName(e){return ROOM?ROOMS[ROOM][e['ブランド']]||'':''}
 function roomQ(){if(ROOM)return '';return '<div class=q>'+esc(D['教室の質問'])+'</div>'+grid({id:'教室','種類':'一つ','選択肢':Object.keys(brand(ent)['口コミ'])})}
 var SHOW=FIX?[FIX]:D['入口'].filter(function(x){return x['はじめに出す']});
+// 入口が1つだけ（?k= で開いた）ときは選ぶ画面を出さず、すぐ1問目へ（押す回数を減らす）
+var SINGLE=SHOW.length===1;
 function brand(e){return D['ブランド'][e?e['ブランド']:D['はじめのブランド']]}
 document.title=brand(FIX)['名前']+'｜あなたの話を聞かせてください';
-var P={left:'<path d="M15 6l-6 6l6 6"/>',right:'<path d="M5 12h14M13 18l6-6M13 6l6 6"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z"/>',chat:'<path d="M3 20l1.3-3.9a9 8 0 1 1 3.4 2.9z"/>',school:'<path d="M22 9l-10-4l-10 4l10 4l10-4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 9a2 2 0 0 1 0-4h2M19 9a2 2 0 0 0 0-4h-2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4-4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',send:'<path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/>',ext:'<path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"/>'};
+var P={left:'<path d="M15 6l-6 6l6 6"/>',right:'<path d="M5 12h14M13 18l6-6M13 6l6 6"/>',chev:'<path d="M9 6l6 6l-6 6"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z"/>',chat:'<path d="M3 20l1.3-3.9a9 8 0 1 1 3.4 2.9z"/>',school:'<path d="M22 9l-10-4l-10 4l10 4l10-4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 9a2 2 0 0 1 0-4h2M19 9a2 2 0 0 0 0-4h-2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4-4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',send:'<path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/>',ext:'<path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"/>'};
 function I(n){return '<svg class=i viewBox="0 0 24 24">'+P[n]+'</svg>'}
 back.innerHTML=I('left');pv.innerHTML=I('left')+' 戻る';thm.innerHTML=I('moon');
 function theme(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark'}
@@ -82,16 +84,17 @@ main.addEventListener('input',function(){ngCheck()});
 var DONE=false,POP=false;
 function push(){if(POP)return;try{history.pushState({koe:1},'')}catch(e){}}
 function goBack(){if(history.state&&history.state.koe){history.back()}else{go(-1)}}
-window.addEventListener('popstate',function(){if(!ent)return;POP=true;try{if(DONE)home();else go(-1)}finally{POP=false}});
+window.addEventListener('popstate',function(){if(!ent)return;POP=true;try{if(DONE){if(!SINGLE)home()}else go(-1)}finally{POP=false}});
 // 題の {高校} は、Q1で選んだ高校の名前にする
 function tt(s){return String(s).split('{高校}').join(String(A['高校']||'').trim()||'あなたの高校')}
 function sid(){return 'K_'+Date.now()+'_'+Math.random().toString(36).slice(2,10)}
 
-function home(){ent=null;i=0;DONE=false;ttl.textContent=brand(FIX)['名前'];back.classList.add('hide');prog.classList.add('hide');nav.classList.add('hide');
+function home(){if(SINGLE){var d0=loadDraft();if(d0&&d0.k===SHOW[0]['キー'])return resume();return start(SHOW[0]['キー'])}
+ ent=null;i=0;DONE=false;ttl.textContent=brand(FIX)['名前'];back.classList.add('hide');prog.classList.add('hide');nav.classList.add('hide');
  var h='<div class=card><div class=lab>VOICE</div><h2>あなたの話を聞かせてください</h2><p class=hint>選ぶだけの質問が中心です。だいたい'+esc((FIX||SHOW[0])['目安'])+'で終わります。</p><div class=safe>'+I('lock')+'<div>'+esc(D['最初の案内'])+'</div></div>'+(MODE==='代理入力'?'<p class=note>代理入力のモードです</p>':'')+'</div>';
  var dr=loadDraft();
  if(dr){var e=SHOW.filter(function(x){return x['キー']===dr.k})[0];if(e)h+='<div class=card><p class=hint>途中まで答えたものがあります。</p><button class="btn" onclick="resume()">続きから答える</button><button class="btn sub" onclick="clearDraft();home()">はじめから答える</button></div>'}
- SHOW.forEach(function(e){h+='<div class="card ent" data-k="'+esc(e['キー'])+'" onclick="start(this.dataset.k)"><div class=ic>'+I(e['アイコン']||'chat')+'</div><div><b>'+esc(e['ボタン'])+'</b><small>'+esc(e['ボタンの説明'])+'</small></div></div>'});
+ SHOW.forEach(function(e){h+='<div class="card ent" data-k="'+esc(e['キー'])+'" onclick="start(this.dataset.k)"><div class=ic>'+I(e['アイコン']||'chat')+'</div><div class=et><b>'+esc(e['ボタン'])+'</b><small>'+esc(e['ボタンの説明'])+'</small></div><span class=go>'+I('chev')+'</span></div>'});
  main.innerHTML=h}
 function resume(){var d=loadDraft();ent=D['入口'].filter(function(x){return x['キー']===d.k})[0];A=d.A||{};i=d.i||0;ttl.textContent=ent['名前'];render()}
 function start(k){DONE=false;ent=D['入口'].filter(function(x){return x['キー']===k})[0];i=0;A={};A['__送信ID']=sid();if(ROOM)A['教室']=roomName(ent);ttl.textContent=ent['名前'];render()}
@@ -121,10 +124,10 @@ function follows(){if(!ent)return;var pg=ent['ページ'][i];if(!pg)return;pg['�
  if(qq){A[q.id+'（追加の質問）']=qq}else{delete A[q.id+'（追加の質問）']}
  box.classList.toggle('hide',!qq);box.querySelector('.bub').textContent=qq})}
 
-function render(){back.classList.remove('hide');if(i>=ent['ページ'].length)return confirmSend();prog.classList.remove('hide');nav.classList.remove('hide');
+function render(){back.classList.toggle('hide',SINGLE&&i===0);pv.classList.toggle('hide',SINGLE&&i===0);if(i>=ent['ページ'].length)return confirmSend();prog.classList.remove('hide');nav.classList.remove('hide');
  var pgs=ent['ページ'],pg=pgs[i];barin.style.width=(i/pgs.length*100)+'%';cnt.textContent=(i+1)+' / '+pgs.length;
  var deepPage=pg['問'].some(function(q){return q['種類']==='深掘り'});
- var h='<div class=card><div class=lab>'+(deepPage?'あなたの言葉で':'選んでください')+'</div><h2>'+esc(tt(pg['題']))+'</h2>'+(pg['案内']?'<p class=hint>'+esc(pg['案内'])+'</p>':'');
+ var h=(SINGLE&&i===0?'<div class="card"><div class=safe>'+I('lock')+'<div>'+esc(D['最初の案内'])+'</div></div></div>':'')+'<div class=card><div class=lab>'+(deepPage?'あなたの言葉で':'選んでください')+'</div><h2>'+esc(tt(pg['題']))+'</h2>'+(pg['案内']?'<p class=hint>'+esc(pg['案内'])+'</p>':'');
  pg['問'].forEach(function(q){var t=q['種類'];if(q['見出し'])h+='<div class=q>'+esc(q['見出し'])+'</div>';
   if(t==='名前')h+='<input data-q="名前" placeholder="フルネーム" value="'+esc(A['名前']||'')+'" oninput="A.名前=this.value;saveDraft()">'+roomQ();
   else if(t==='高校')h+=schoolSel(q);
@@ -139,7 +142,7 @@ function go(d){if(!ent)return;
   if(i===0&&!ROOM&&!A['教室'])miss.push(D['教室の質問']);
   if(miss.length){err.textContent=miss.join('・')+'を入れてください';return}}
  if(d<0&&i>=ent['ページ'].length){i=ent['ページ'].length-1;return render()}
- i+=d;if(i<0){saveDraft();return home()}render()}
+ i+=d;if(i<0){if(SINGLE){i=0;return}saveDraft();return home()}render()}
 function confirmSend(){push();prog.classList.add('hide');nav.classList.add('hide');
  main.innerHTML='<div class=card><h2>これで送りますか？</h2><p class=hint>'+esc(A['名前']||'')+' さん／'+esc(A['高校']||'')+'</p><button class=btn id=sendBtn onclick="send()">送る '+I('send')+'</button><button class="btn sub" onclick="goBack()">もどって直す</button><div class=err id=err></div></div>'}
 function send(){var btn=document.getElementById('sendBtn');if(btn.disabled)return;btn.disabled=true;btn.textContent='送っています…';
@@ -160,7 +163,7 @@ function done(res,ans){DONE=true;push();prog.classList.add('hide');nav.classList
  main.innerHTML='<div class="card done">'+I('check')+'<h2>ありがとうございました！</h2><p class=hint>'+esc(ent['お礼'])+'</p><p class=note>受付番号 <span class=no>'+esc(res['受付番号'])+'</span></p></div>'+
  '<div class=card><div class=lab>よかったら</div><h2>Googleの口コミも書いてもらえませんか</h2><p class=hint>書くかどうかは自由です。'+(kf?'下は、最後の質問にあなたが書いた言葉です。使うときは自由に直してください。':esc(ent['ブランド'])+'について、ひとことでも大丈夫です。')+'</p>'+
  (kf&&dt?'<div class=draft id=dt>'+esc(dt)+'</div><button class="btn sub" onclick="cp()">'+I('copy')+' 下書きをコピー</button>':'')+links+'</div>'+
- '<button class="btn sub" onclick="home()">はじめに戻る</button>'}
+ (SINGLE?'':'<button class="btn sub" onclick="home()">はじめに戻る</button>')}
 function cp(){var el=document.getElementById('dt');if(!el)return;try{navigator.clipboard.writeText(el.textContent).then(function(){toast('コピーしました')},function(){toast('コピーできませんでした')})}catch(e){toast('コピーできませんでした')}}
 home();
 </script></body></html>
